@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Digital Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">✨ PortfolioHub</div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="profile.html">Профиль</a>
+                <a href="projects.html">Проекты</a>
+                <a href="resume.html">Резюме</a>
+                <a href="contact.html">Контакты</a>
+                <button class="auth-button" onclick="location.href='auth.html'">Вход</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Свяжитесь со мной</h1>
+        
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div id="contactMessage"></div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="visitorName">Имя</label>
+                    <input type="text" id="visitorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="visitorEmail">Email</label>
+                    <input type="email" id="visitorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="visitorSubject">Тема</label>
+                    <input type="text" id="visitorSubject" required>
+                </div>
+                <div class="form-group">
+                    <label for="visitorMessage">Сообщение</label>
+                    <textarea id="visitorMessage" required style="min-height: 200px;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; padding: 15px;">
+                    📧 Отправить сообщение
+                </button>
+            </form>
+
+            <div style="margin-top: 50px; text-align: center;">
+                <h2 style="color: #ff006e; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">📍 Другие способы связи</h2>
+                <div class="card">
+                    <p><strong>Email:</strong> contact@portfolio.com</p>
+                    <p><strong>Телефон:</strong> +7 (999) 999-99-99</p>
+                    <p><strong>Город:</strong> Россия</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const message = {
+                name: document.getElementById('visitorName').value,
+                email: document.getElementById('visitorEmail').value,
+                subject: document.getElementById('visitorSubject').value,
+                message: document.getElementById('visitorMessage').value,
+                date: new Date().toLocaleString('ru-RU')
+            };
+
+            let messages = JSON.parse(localStorage.getItem('messages')) || [];
+            messages.push(message);
+            localStorage.setItem('messages', JSON.stringify(messages));
+
+            document.getElementById('contactMessage').innerHTML = '<div class="success">✅ Спасибо! Ваше сообщение отправлено успешно!</div>';
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                document.getElementById('contactMessage').innerHTML = '';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
